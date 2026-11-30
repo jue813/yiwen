@@ -111,8 +111,8 @@
         <a class="panel__more" href="page-activity.html">全部活动 →</a>`,
 
       club: () => `
-        <div class="panel__kicker">CLUB / 社团 · 全校 42 个</div>
-        <h3 class="panel__title"><span class="num">04</span>四十二个社团，先看照片再决定</h3>
+        <div class="panel__kicker">CLUB / 社团 · 实拍 10 个</div>
+        <h3 class="panel__title"><span class="num">04</span>先看照片，再决定加哪个</h3>
         <p class="panel__desc">真实活动照片与招新信息，不用在群里问“这个社怎么样”。</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px">
           ${YW.clubs.slice(0, 4).map(c => `
@@ -148,11 +148,11 @@
         <a class="panel__more" href="page-credit.html">学分详情 →</a>`,
 
       ask: () => `
-        <div class="panel__kicker">ASK / 问答 · 已收录 5 条常见问题</div>
+        <div class="panel__kicker">ASK / 问答 · 13 份文件 · 会拒答</div>
         <h3 class="panel__title"><span class="num">06</span>问得明白，答得清楚</h3>
         <p class="panel__desc">“奖学金怎么评”“补考什么时候”，不用翻十份文件。</p>
         <div style="margin-top:20px">
-          ${['补考一般在什么时候？', '素质拓展学分怎么补？', '转专业还来得及吗？', '奖学金评定看哪些指标？'].map(q => `
+          ${['学分认定什么时候截止？', '四六级口语什么时候考？', '考试作弊会怎么处理？', '奖学金评定看哪些指标？'].map(q => `
             <a href="page-ask.html" style="display:block;padding:12px 0;border-bottom:1px dashed var(--line);font-size:13.5px;color:var(--ink-2)">
               <span style="color:var(--seal);font-family:var(--serif);margin-right:8px">Q</span>${q}
             </a>`).join('')}
@@ -289,6 +289,91 @@
           <div class="club__line">${c.line}</div>
         </div>
       </a>`).join('');
+  }
+
+  /* ================= 截止日期时间轴 ================= */
+  const timeline = $('#timeline');
+  if (timeline && typeof YW !== 'undefined') {
+    const parse = (s) => new Date(String(s).replace(/-/g, '/'));
+    const fmt = (d) => `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`;
+    const items = [
+      ...YW.competitions.filter(c => c.status !== '决赛阶段' && c.deadline).map(c => ({
+        date: parse(c.deadline), title: c.name, cat: c.level, kind: '竞赛', org: c.org,
+        detail: c.content, link: c.official || c.pdf, label: '报名/提交截止'
+      })),
+      { date: parse('2026-11-20'), title: '四六级口语考前模拟测试', cat: '教务', kind: '通知', org: '教务处', detail: '四级 16:00-16:30 / 六级 16:45-17:15，东区 1 号综合楼机房 7', link: '', label: '模拟测试' },
+      { date: parse('2026-11-21'), title: '全国大学英语四六级口语考试', cat: '教务', kind: '通知', org: '教务处', detail: '正式考试 11 月 21-22 日，提前熟悉机考流程', link: '', label: '正式考试' },
+      { date: parse('2026-12-13'), title: '"讯飞杯"决赛路演 · 5 分钟展示 + 3 分钟答辩', cat: '校级', kind: '决赛', org: '人工智能产业学院', detail: '作品 50% / 路演 30% / 问答 20%', link: 'assets/pdf/xunfei-finals.pdf', label: '决赛日' }
+    ].filter(x => x.date instanceof Date && !isNaN(x.date)).sort((a, b) => a.date - b.date);
+
+    const now = new Date();
+    const todayLabel = $('#todayLabel');
+    if (todayLabel) todayLabel.textContent = 'TODAY / ' + fmt(now);
+
+    if (items.length) {
+      const first = items[0].date, last = items[items.length - 1].date;
+      const span = Math.max(last - first, 86400000);
+      const pos = (d) => Math.max(1, Math.min(99, ((d - first) / span) * 96 + 2));
+      const todayPos = pos(now);
+
+      const todayEl = $('#timelineToday');
+      if (todayEl) todayEl.style.left = todayPos + '%';
+
+      $('#timelineNodes').innerHTML = items.map((x, i) => `
+        <button class="tl-node ${x.kind === '决赛' ? 'is-final' : ''}" data-tl="${i}" style="left:${pos(x.date)}%" title="${x.title}">
+          <span class="tl-node__dot"></span>
+          <span class="tl-node__date">${fmt(x.date)}</span>
+        </button>`).join('');
+
+      $('#timelineCards').innerHTML = items.map((x, i) => {
+        const diff = Math.ceil((x.date - now) / 86400000);
+        const cd = diff > 0 ? `还有 ${diff} 天` : diff === 0 ? '就是今天' : '已结束';
+        return `
+          <article class="tl-card ${x.kind === '决赛' ? 'is-final' : ''}" data-tl-card="${i}">
+            <div class="tl-card__top">
+              <span class="tl-card__kind">${x.kind}</span>
+              <span class="tl-card__cat">${x.cat}</span>
+              <span class="tl-card__cd">${cd}</span>
+            </div>
+            <h4>${x.title}</h4>
+            <p class="tl-card__detail">${x.detail}</p>
+            <div class="tl-card__foot"><span>${fmt(x.date)} · ${x.org} · ${x.label}</span>${x.link ? `<a href="${x.link}" target="_blank" rel="noopener">查看原文 ↗</a>` : ''}</div>
+          </article>`;
+      }).join('');
+
+      timeline.querySelectorAll('.tl-node').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = btn.dataset.tl;
+          document.querySelectorAll('.tl-card').forEach(c => c.classList.toggle('is-on', c.dataset.tlCard === i));
+          document.querySelectorAll('.tl-node').forEach(n => n.classList.toggle('is-on', n.dataset.tl === i));
+          const card = document.querySelector(`[data-tl-card="${i}"]`);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+      const firstCard = document.querySelector('[data-tl-card="0"]');
+      const firstNode = document.querySelector('.tl-node');
+      if (firstCard) firstCard.classList.add('is-on');
+      if (firstNode) firstNode.classList.add('is-on');
+    }
+  }
+
+  /* ================= 使用证据墙 ================= */
+  const proofStats = $('#proofStats');
+  if (proofStats && typeof YW !== 'undefined' && YW.evidence) {
+    const ev = YW.evidence;
+    proofStats.innerHTML = ev.stats.map(s => `
+      <div class="proof-stat">
+        <small>${s.label}</small>
+        <b>${s.value}<em>${s.unit}</em></b>
+        <span>${s.hint}</span>
+      </div>`).join('');
+    $('#proofVoices').innerHTML = ev.voices.map(v => `
+      <blockquote class="proof-voice">
+        <p>${v.text}</p>
+        <footer><span>${v.from}</span><em>${v.tag}</em></footer>
+      </blockquote>`).join('');
+    const up = $('#proofUpdated');
+    if (up) up.textContent = ev.demo ? '示例数据 · 待替换' : (ev.updated || '实时数据');
   }
 
   /* ================= 学分环 ================= */

@@ -8,6 +8,16 @@
 <meta name="description" content="西安翻译学院校园信息精读平台：把官方通知拆成谁、做什么、什么时候、注意什么，竞赛倒计时、社团实拍、学分进度一站聚合。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b53232'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-size='19' fill='%23f7f4ec' font-family='serif'%3E译%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/extras.css">
+<script>
+var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?3e7022003f13a7b63e9ded2d99471664";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();
+</script>
 </head>
 <body>
 
@@ -137,6 +147,29 @@
     </div>
   </section>
 
+  <!-- ========== 01.5 截止日期时间轴 ========== -->
+  <section class="section timeline-sec">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <div class="section__head-l">
+          <span class="sec-label">DEADLINE / 时间轴</span>
+          <h2 class="sec-title">这一学期的关键日子，都在一条线上</h2>
+          <p class="sec-desc">竞赛、通知、活动所有截止时间聚到一起。红线是今天，往右是还没来的——再也不用担心"截止日期先到"。</p>
+        </div>
+        <div class="eyebrow" id="todayLabel">TODAY / 今天</div>
+      </div>
+      <div class="timeline" id="timeline" data-reveal>
+        <div class="timeline__rail">
+          <div class="timeline__line"></div>
+          <div class="timeline__today" id="timelineToday"><span>今天</span></div>
+          <div class="timeline__nodes" id="timelineNodes"></div>
+        </div>
+        <div class="timeline__cards" id="timelineCards"></div>
+      </div>
+      <p class="timeline__foot" data-reveal>时间轴按截止日期排序，点击任一节点查看倒计时与详情 · 日期以当年官方通知为准</p>
+    </div>
+  </section>
+
   <!-- ========== 02 原文 → 行动 ========== -->
   <section class="section reader-sec" data-r="1">
     <div class="wrap">
@@ -222,6 +255,23 @@
     </div>
   </section>
 
+  <!-- ========== 使用证据墙 ========== -->
+  <section class="section proof-sec">
+    <div class="wrap">
+      <div class="section__head" data-reveal>
+        <div class="section__head-l">
+          <span class="sec-label">PROOF / 使用证据</span>
+          <h2 class="sec-title">译问不是做出来就结束了</h2>
+          <p class="sec-desc">真实的访问与反馈，是这个作品还在被使用的证据。数字会随统计更新，反馈来自真实同学。</p>
+        </div>
+        <div class="eyebrow" id="proofUpdated">示例数据</div>
+      </div>
+      <div class="proof-stats" id="proofStats" data-reveal></div>
+      <div class="proof-voices" id="proofVoices" data-reveal></div>
+      <p class="proof-foot" data-reveal>数据口径：小范围试用 + 在线问卷 + 网站访问统计 · 示例数据将在路演前替换为真实统计</p>
+    </div>
+  </section>
+
   <!-- ========== 校园地图 ========== -->
   <section class="section map-sec">
     <div class="wrap">
@@ -269,14 +319,14 @@
         <div class="strip__cell">
           <small>ASK / 问答</small>
           <h4>问得明白，答得清楚</h4>
-          <p>“补考什么时候”“奖学金怎么评”“转专业还来得及吗”——不用翻十份文件，直接问。</p>
+          <p>“西译哪年创办”“有多少社团”“学分认定什么时候截止”——21 份语料里检索，每个回答都标出依据，答不上来就直说不知道。</p>
           <a class="go" href="page-ask.html">去提问 →</a>
         </div>
 
         <div class="strip__cell">
           <small>ABOUT / 关于译问</small>
           <h4>一个校园信息精读作品</h4>
-          <p>由西安翻译学院电子信息科学与技术专业 5 人团队共同完成。基于常规前端技术栈，只做一件事：让信息可读。</p>
+          <p>13 份校内通知 + 8 张西译知识卡 + 42 家社团名录，双源检索、中文双字切分与词频权重。由西安翻译学院 5 人团队完成。</p>
           <a class="go" href="page-ask.html#about">项目说明 →</a>
         </div>
       </div>
