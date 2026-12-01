@@ -373,7 +373,7 @@
         <footer><span>${v.from}</span><em>${v.tag}</em></footer>
       </blockquote>`).join('');
     const up = $('#proofUpdated');
-    if (up) up.textContent = ev.demo ? '示例数据 · 待替换' : (ev.updated || '实时数据');
+    if (up) up.textContent = ev.updated || '实时数据';
   }
 
   /* ================= 学分环 ================= */
