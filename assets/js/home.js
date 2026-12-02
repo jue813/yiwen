@@ -306,7 +306,10 @@
       { date: parse('2026-12-13'), title: '"讯飞杯"决赛路演 · 5 分钟展示 + 3 分钟答辩', cat: '校级', kind: '决赛', org: '人工智能产业学院', detail: '作品 50% / 路演 30% / 问答 20%', link: 'assets/pdf/xunfei-finals.pdf', label: '决赛日' }
     ].filter(x => x.date instanceof Date && !isNaN(x.date)).sort((a, b) => a.date - b.date);
 
+    /* 只显示今天及以后的节点：过期事项自动隐藏，无需手动改数据 */
     const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    items.splice(0, items.length, ...items.filter(x => x.date >= todayStart));
     const todayLabel = $('#todayLabel');
     if (todayLabel) todayLabel.textContent = 'TODAY / ' + fmt(now);
 
